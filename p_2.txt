@@ -1,0 +1,28 @@
+USE LibraryManagement;
+
+-- 1. Заповнюємо авторів
+INSERT INTO authors (author_name) 
+VALUES ('Джордж Орвелл'), 
+       ('Джоан Роулінг');
+
+-- 2. Заповнюємо жанри
+INSERT INTO genres (genre_name) 
+VALUES ('Антиутопія'), 
+       ('Фентезі');
+
+-- 3. Заповнюємо користувачів
+INSERT INTO users (username, email) 
+VALUES ('ivan_petrenko', 'ivan.p@i.ua'), 
+       ('olena_ivashchenko', 'olena.iv@ukr.net');
+
+-- 4. Заповнюємо книги
+-- Використовуємо ID авторів та жанрів, які ми створили вище (1 та 2)
+INSERT INTO books (title, publication_year, author_id, genre_id) 
+VALUES ('1984', 1949, 1, 1), 
+       ('Гаррі Поттер і філософський камінь', 1997, 2, 2);
+
+-- 5. Заповнюємо дані про видачу книг
+-- Книга 1 видана Користувачу 1, Книга 2 видана Користувачу 2
+INSERT INTO borrowed_books (book_id, user_id, borrow_date, return_date) 
+VALUES (1, 1, '2024-05-10', '2024-05-24'), 
+       (2, 2, '2024-06-01', NULL); -- NULL означає, що книгу ще не повернули
